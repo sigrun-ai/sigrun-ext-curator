@@ -23,6 +23,23 @@ import { notify } from "../src/notices.js";
 /** The acting user these fixtures run as (tests own their literals). */
 const ALICE = "alice";
 
+// The fake host must satisfy the whole host contract, or the release's
+// typecheck step fails after every test has passed. Core 0.23.0 (the
+// tool-output spill) added `spillHints`; the curator sets no hints, so the
+// member records like every other member the curator never calls.
+describe("fake host", () => {
+	test("spillHints records set and reads nothing back", async () => {
+		const host = await createFakeHost({ users: [{ user: ALICE }] });
+		await host.close();
+		const calls = host.calls.length;
+
+		host.spillHints.set("curator", "a hint");
+
+		expect(host.calls.slice(calls)).toEqual([{ method: "spillHints.set", args: ["curator", "a hint"] }]);
+		expect(host.spillHints.get("curator")).toBeUndefined();
+	});
+});
+
 describe("createCurator (the loader contract)", () => {
 	test("factory returns the job, runSettled, command, kinds and view", async () => {
 		const host = await createFakeHost({ users: [{ user: ALICE }] });

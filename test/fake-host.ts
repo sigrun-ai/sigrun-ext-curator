@@ -911,6 +911,15 @@ export async function createFakeHost(
 			},
 			list: async () => [],
 		},
+		// Core 0.23.0 member the curator never calls: the tool-output spill's
+		// hint table. The curator sets no hints, so `set` records and is
+		// forgotten, and `get` is undefined.
+		spillHints: {
+			get: () => undefined,
+			set: (tool: string, text: string) => {
+				record("spillHints.set", tool, text);
+			},
+		},
 	};
 
 	const fake: FakeHost = {
