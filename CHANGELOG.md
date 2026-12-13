@@ -1,3 +1,10 @@
+## [0.7.1] - 2026-12-13
+
+### Fixed
+
+- The fake host in the tests satisfies the host contract core 0.23.0
+  added (`spillHints`), so the typecheck passes again. No runtime change.
+
 ## [0.7.0] - 2026-11-24
 
 ### Changed
