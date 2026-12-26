@@ -1,3 +1,10 @@
+## [0.7.3] - 2026-12-26
+
+### Changed
+
+- The settings schema keeps its `x-sigrun-*` keywords: they are merged into pi-schema's `Annotations` interface, so the schema reads exactly as its JSON does with no cast, and `Static<>` still describes the settings object.
+- Every schema is built with pi-schema instead of TypeBox. pi-durable 1.5.0 dropped TypeBox for its own library, and 1.12.0's tool and published-hook contracts are typed through `JsonSchema` and validated with pi-schema's `compile`, so the host no longer carries a compatible TypeBox copy. No behaviour change: objects stay open, and the emitted JSON Schema keeps the same shape apart from pi-schema's own rendering of a literal union (`{ enum }` where TypeBox wrote an `anyOf` of consts). `typebox` is no longer a dependency.
+
 ## [0.7.2] - 2026-12-26
 
 ### Changed
