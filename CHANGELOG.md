@@ -1,7 +1,13 @@
+## [0.7.2] - 2026-12-26
+
+### Changed
+
+- pi-durable 1.12.0, pi-ai 1.12.0 and chord 1.12.0, with the declared peers moved to `~1.12.0` and the dev pins to `1.12.0` — the shape a 1.12.0 host requires, since its loader quarantines an extension whose declared peer excludes the running host and treats pi-durable as an EXACT host module.
+- The dev toolchain moves with the family: TypeScript 7.1.2 and vitest 5.1.2.
+
 ## [0.7.1] - 2026-12-13
 
 ### Fixed
-
 - The fake host in the tests satisfies the host contract core 0.23.0
   added (`spillHints`), so the typecheck passes again. No runtime change.
 
@@ -20,7 +26,6 @@
 ## [0.6.4] - 2026-11-19
 
 ### Fixed
-
 - A digest whose watched view showed no turns at all (an empty first
   frame) was dropped as "no owner-authored turns", discarding its queued
   hints; it now stays queued for the next pass.
@@ -31,7 +36,6 @@
 ## [0.6.3] - 2026-11-17
 
 ### Fixed
-
 - Loop 2 drops queued digests with no owner-authored turns and clears their
   hints. Cron/job inputs have no human author, so retrying them could never
   produce a digest. Recurring jobs are re-queued normally after each run.
@@ -45,17 +49,14 @@
   enforces the same floor. No runtime change.
 
 ## [0.6.2] - 2026-11-15
-
 - The @sigrun/shared peer gains the 0.20.2 line (companion to
   sigrun-core 0.20.2, second re-cut of 0.20.0). No runtime change.
 
 ## [0.6.1] - 2026-11-15
-
 - The @sigrun/shared peer gains the 0.20.1 line (companion to
   sigrun-core 0.20.1, the re-cut of 0.20.0). No runtime change.
 
 ## [0.6.0] - 2026-11-15
-
 - Recognise `sigrun.user` input entries (attachments recorded on the
   entry): digests classify them as user turns via the shared
   `isUserInput` helper, and a user turn contributes its typed text —
@@ -64,7 +65,6 @@
   >= 0.20.0 (companion to sigrun-core 0.20.0).
 
 ## [0.5.1] - 2026-11-15
-
 - The curator's settings become SYSTEM-wide with per-user overrides
   (`x-sigrun-overridable` on every key): the My Settings page shows the
   same five keys with a "Use system setting" checkbox; existing per-user
@@ -82,12 +82,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.5.0] - 2026-11-11
 
 ### Added
-
 - The idle-model setting declares the chat model kind, and every curator
   setting now has a title for generated settings forms.
 
 ## [0.3.5] - 2026-11-08
-
 - CI: grant actions: read to the release workflow (the release-test skip lookup). No code change.
 
 ## [0.3.4] - 2026-11-08
@@ -118,13 +116,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.3.2] - 2026-11-06
 
 ### Added
-
 - `curator-tick` now carries a description ("The curator's idle pass: every 15 minutes it reviews
   learned skills and memory for each user."), shown as its subtitle in the Jobs view (requires
   sigrun core with `JobSpec.description`).
 
 ### Fixed
-
 - `test/fake-host.ts` implements the host members core 0.9.0 added (`jobs.activeRun`/`isJobRun`,
   `models.complete`, `declineInteraction`, `decisions.*`) — the release typecheck's 2 documented
   pre-existing errors, which first blocked a release here (the v0.3.1 tag burned on them; 0.3.1
@@ -136,6 +132,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.3.0] - 2026-11-04
 ### Changed
+
 - The post-review "Learned: …" notice moved from the conversation's
   ambient record to sigrun's core per-user notices: `notify` posts one
   keyed notice (`review:<reviewId>`) through `host.notices.post` with
@@ -149,6 +146,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.2.0] - 2026-11-03
 ### Changed
+
 - The curator view follows core Skills: the learned-skills and overlays
   sections are gone (the core `core/skills` view owns them), replaced by
   a "Skills" page action that navigates to the Skills tab. The view keeps
