@@ -65,14 +65,13 @@ check(typeof manifest.homepage === "string", "package.json: homepage absent");
  * The family develops against the pi-durable 1.12.0 host family
  * (peers accept ~1.12.0; devDeps pin 1.12.0 exactly), keeping one
  * type-compatible copy of chord/pi-ai/pi-durable.
- * typebox is pi-ai's own exact dependency (1.3.27) — the
- * host-linked single copy extensions see. */
+ */
 const HOST_MODULE_PINS = {
 	"@earendil-works/pi-durable": "~1.12.0",
+	"@earendil-works/pi-schema": "~1.12.0",
 	"@earendil-works/pi-ai": "~1.12.0",
 	"@earendil-works/chord": "~1.12.0",
 	"@earendil-works/pi-codemode": "~1.12.0",
-	typebox: "1.3.27",
 	// The family peers (settings finish, 0.5.1): core's checked-settings
 	// contract (DeclaredSettings.effective) and shared's runtime value
 	// imports (accessOf). Floors/lines, not exact pins — core minor
@@ -89,6 +88,7 @@ const DEV_PIN_OVERRIDES = {
 	"@earendil-works/pi-ai": "1.12.0",
 	"@earendil-works/pi-codemode": "1.12.0",
 	"@earendil-works/pi-durable": "1.12.0",
+	"@earendil-works/pi-schema": "1.12.0",
 };
 const peers = manifest.peerDependencies ?? {};
 const devDeps = manifest.devDependencies ?? {};

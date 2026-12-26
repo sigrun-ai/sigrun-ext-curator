@@ -40,8 +40,7 @@ import type {
 } from "@sigrun/shared/views";
 import type { DeclaredSettings, SettingsDeclaration } from "@sigrun/sigrun/extension";
 import { checkStoredSettings } from "@sigrun/sigrun/settings-schema";
-import { Errors } from "typebox/schema";
-import type { XSchema } from "typebox/schema";
+import { compile, map, type JsonSchema } from "@earendil-works/pi-schema";
 import type {
 	AccountLinkWire,
 	CurationFeedEntry,
@@ -449,13 +448,11 @@ export async function createFakeHost(
 							const property = (
 								decl.schema as { properties?: Record<string, unknown> }
 							).properties?.[key];
-							// Errors(...)[0] is the VALID flag: true = the value
-							// checks clean against its leaf schema. A valid
-							// override applies; an invalid one is ignored (the
-							// system value stands).
+							// A valid override applies; an invalid one is
+							// ignored (the system value stands).
 							if (
 								property !== undefined &&
-								Errors(property as XSchema, override)[0] === true
+								compile(property as JsonSchema).check(override)
 							) {
 								effective[key] = override;
 							}

@@ -14,16 +14,21 @@ import { readSettings } from "../src/settings.js";
 
 const ALICE = "alice";
 
+/** A schema's declared properties as JSON (pi-schema's `Schema<T>` is opaque). */
+function props(schema: unknown): Record<string, any> {
+	return (schema as { properties?: Record<string, any> }).properties ?? {};
+}
+
 describe("curator user settings schema", () => {
 	test("idleModel declares the chat kind", () => {
-		expect(CURATOR_SCHEMA.properties.idleModel).toMatchObject({
+		expect(props(CURATOR_SCHEMA).idleModel).toMatchObject({
 			"x-sigrun-model": "chat",
 		});
 	});
 
 	test("every field has a title", () => {
 		expect(Object.fromEntries(
-			Object.entries(CURATOR_SCHEMA.properties).map(([name, schema]) => [
+			Object.entries(props(CURATOR_SCHEMA)).map(([name, schema]) => [
 				name,
 				(schema as { title?: unknown }).title,
 			]),
