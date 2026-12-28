@@ -917,6 +917,20 @@ export async function createFakeHost(
 				record("spillHints.set", tool, text);
 			},
 		},
+		// None of these extensions parks a call, so the signal seam is unused: a
+		// test that needs a real wake must supply its own seam (see the ask-user
+		// suite and core's `signal-seam` suite).
+		signals: {
+			// The curator never delivers a signal; a call here is a test bug.
+			deliver: async () => {
+				throw new Error("curator tests: no parked tool delivers a signal");
+			},
+			interactionKey: (callId: string) => ({
+				signal: "sigrun.interaction.settled",
+				key: callId,
+			}),
+			wake: async () => ({ woken: false }),
+		},
 	};
 
 	const fake: FakeHost = {
